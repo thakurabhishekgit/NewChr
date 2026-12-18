@@ -81,9 +81,19 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const onFs = () => setIsFullscreen(!!document.fullscreenElement);
+    // F11 browser fullscreen doesn't set fullscreenElement, so also compare window size to the screen.
+    const onFs = () =>
+      setIsFullscreen(
+        !!document.fullscreenElement ||
+          (window.innerHeight >= window.screen.height - 2 && window.innerWidth >= window.screen.width - 2)
+      );
+    onFs();
     document.addEventListener('fullscreenchange', onFs);
-    return () => document.removeEventListener('fullscreenchange', onFs);
+    window.addEventListener('resize', onFs);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      window.removeEventListener('resize', onFs);
+    };
   }, []);
 
   useEffect(() => {
