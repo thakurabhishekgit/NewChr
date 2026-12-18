@@ -773,7 +773,11 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0,0,0,.4);
   cursor: default;
+  white-space: nowrap;
+  transition: opacity 0.5s, transform 0.5s;
 }
+.controls.hidden { opacity: 0; transform: translate(-50%, 30px); pointer-events: none; }
+.controls > * { flex-shrink: 0; }
 .ctrl-btn {
   width: 42px; height: 42px;
   border-radius: 50%;
@@ -804,4 +808,22 @@ button { font: inherit; color: inherit; border: none; background: none; cursor: 
   .dots { display: none; }
   .scene { padding: 100px 16px 120px; }
   .gift-row { gap: 14px; }
+  .controls { gap: 6px; padding: 6px; bottom: 14px; }
+  .ctrl-btn { width: 36px; height: 36px; font-size: 17px; }
+  .next-btn { padding: 9px 18px; font-size: 15px; }
+}
+
+@media (max-height: 760px) {
+  .scene { padding-top: 90px; padding-bottom: 100px; gap: 8px; }
+  .welcome-badge { width: 140px; height: 140px; margin-bottom: 8px; }
+  .icon-big { width: 104px; height: 104px; border-radius: 20px; }
+  .hat-on-icon { width: 84px; top: -26px; left: -12px; }
+  .tap-hint { margin-top: 8px; padding: 9px 20px; }
+  .festive-title { font-size: clamp(28px, 4.2vw, 52px); }
+  .festive-title.huge { font-size: clamp(44px, 8vw, 110px); }
+  .wordmark-xl { width: min(60vw, 600px); }
+  .tree-svg { height: min(44vh, 380px); }
+  .glass { width: min(40vh, 360px); }
+  .term-body { min-height: 36vh; font-size: clamp(12px, 1.2vw, 16px); line-height: 1.55; }
+  .controls { bottom: 12px; }
 }

@@ -32,6 +32,9 @@ export default function Home() {
   const [music, setMusic] = useState(false);
   const [auto, setAuto] = useState(false);
   const [sparks, setSparks] = useState([]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const hideTimer = useRef(null);
   const lastInput = useRef(Date.now());
   const total = SCENES.length;
 
@@ -76,6 +79,30 @@ export default function Home() {
     if (scene === total - 1) return;
     go(1);
   };
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  useEffect(() => {
+    const reveal = () => {
+      setControlsVisible(true);
+      clearTimeout(hideTimer.current);
+      if (isFullscreen) hideTimer.current = setTimeout(() => setControlsVisible(false), 3500);
+    };
+    reveal();
+    window.addEventListener('pointermove', reveal);
+    window.addEventListener('pointerdown', reveal);
+    window.addEventListener('keydown', reveal);
+    return () => {
+      clearTimeout(hideTimer.current);
+      window.removeEventListener('pointermove', reveal);
+      window.removeEventListener('pointerdown', reveal);
+      window.removeEventListener('keydown', reveal);
+    };
+  }, [isFullscreen]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -159,7 +186,7 @@ export default function Home() {
         </div>
       ))}
 
-      <nav className="controls" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
+      <nav className={`controls ${controlsVisible ? '' : 'hidden'}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
         <button className="ctrl-btn" onClick={ctrl(() => go(-1))} aria-label="Previous">‹</button>
         <div className="dots">
           {SCENES.map((s, i) => (
@@ -181,7 +208,9 @@ export default function Home() {
         <button className={`ctrl-btn ${auto ? 'on' : ''}`} onClick={ctrl(() => setAuto((a) => !a))} title="Autoplay (A)">
           {auto ? '⏸' : '▶'}
         </button>
-        <button className="ctrl-btn" onClick={ctrl(toggleFullscreen)} title="Fullscreen (F)">⛶</button>
+        <button className={`ctrl-btn ${isFullscreen ? 'on' : ''}`} onClick={ctrl(toggleFullscreen)} title="Fullscreen (F)">
+          {isFullscreen ? '🗗' : '⛶'}
+        </button>
       </nav>
     </main>
   );
