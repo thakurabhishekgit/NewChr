@@ -126,7 +126,7 @@ export function TreeBuild() {
   const gifts = [
     { label: '99.99% Uptime', c: '#d62828' },
     { label: 'Zero Bugs', c: '#1a73c4' },
-    { label: 'Happy Clients', c: '#2a9d4b' },
+    { label: 'Happy Employees', c: '#2a9d4b' },
   ];
   return (
     <div className="scene tree-scene">
@@ -351,6 +351,23 @@ function useCountdown() {
   };
 }
 
+// [emoji, left %, bottom %, size px, z-index]
+const GLOBE_ITEMS = [
+  ['🎄', 8, 24, 40, 1],
+  ['🎄', 17, 30, 30, 1],
+  ['🦌', 15, 13, 32, 3],
+  ['🎁', 26, 9, 24, 4],
+  ['🎁', 33, 6, 18, 4],
+  ['🎅', 64, 13, 38, 3],
+  ['🎁', 61, 5, 20, 4],
+  ['⛄', 76, 15, 34, 3],
+  ['🎁', 73, 6, 20, 4],
+  ['🎄', 79, 30, 30, 1],
+  ['🎄', 86, 22, 38, 1],
+  ['🔔', 23, 58, 20, 1],
+  ['✨', 72, 62, 20, 1],
+];
+
 export function GlobeCountdown() {
   const { isChristmas, d, h, m, s } = useCountdown();
   const [shake, setShake] = useState(0);
@@ -379,8 +396,18 @@ export function GlobeCountdown() {
               style={{ left: `${f.l}%`, animationDelay: `${f.d}s`, animationDuration: `${shake ? f.s / 3 : f.s}s` }}
             />
           ))}
+          <span className="globe-star">⭐</span>
+          <div className="globe-sleigh">🦌🦌🛷</div>
+          {GLOBE_ITEMS.map(([e, left, bottom, size, z], i) => (
+            <span
+              key={i}
+              className="globe-item"
+              style={{ left: `${left}%`, bottom: `${bottom}%`, fontSize: `${size}px`, zIndex: z, animationDelay: `${i * 0.3}s` }}
+            >
+              {e}
+            </span>
+          ))}
           <div className="globe-scene-inner">
-            <span className="mini-tree">🎄</span>
             <div className="hq">
               <img src={ICON} alt="Newmark" className="hq-icon" />
               <div className="hq-body">
@@ -391,8 +418,6 @@ export function GlobeCountdown() {
                 <span className="hq-door" />
               </div>
             </div>
-            <span className="globe-santa">🎅</span>
-            <span className="snowman">⛄</span>
           </div>
           <div className="globe-snow-ground" />
         </div>
