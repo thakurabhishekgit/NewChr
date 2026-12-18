@@ -3,7 +3,6 @@ import './globals.css';
 export const metadata = {
   title: 'Newmark Celebrates Christmas 2026',
   description: 'A very Newmark Christmas — brought to you by the Newmark IT Team.',
-  icons: { icon: '/newmark-icon.png' },
 };
 
 export const viewport = {

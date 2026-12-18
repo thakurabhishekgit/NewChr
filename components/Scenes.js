@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import Fireworks from './Fireworks';
 import { ding, hoHoHo } from './audio';
+import { ICON, WORDMARK } from './logos';
 
 const stop = (e) => e.stopPropagation();
 
 export function Wordmark({ className = '' }) {
-  return <img src="/newmark-wordmark-white.png" alt="Newmark" className={`wordmark ${className}`} />;
+  return <img src={WORDMARK} alt="Newmark" className={`wordmark ${className}`} />;
 }
 
 function SantaHat({ className = '' }) {
@@ -27,7 +28,7 @@ export function Welcome() {
         <div className="ring r1" />
         <div className="ring r2" />
         <div className="ring r3" />
-        <img src="/newmark-icon.png" alt="Newmark" className="icon-big" />
+        <img src={ICON} alt="Newmark" className="icon-big" />
         <SantaHat className="hat-on-icon" />
       </div>
       <p className="eyebrow fade-up d1">The Newmark IT Team presents</p>
@@ -81,13 +82,13 @@ export function SantaFly() {
         <div className="sleigh">
           <div className="banner">
             <span>Merry Christmas from</span>
-            <img src="/newmark-wordmark-white.png" alt="Newmark" />
+            <img src={WORDMARK} alt="Newmark" />
             <span>IT ✨</span>
           </div>
           <span className="sled">
             <span className="santa-in">🎅</span>
             <span className="sled-emoji">🛷</span>
-            <img src="/newmark-icon.png" alt="" className="sled-logo" />
+            <img src={ICON} alt="" className="sled-logo" />
           </span>
           <span className="reins" />
           <span className="deer">🦌</span>
@@ -312,7 +313,7 @@ export function GiftWish() {
       {opened !== null && (
         <div key={wish} className="wish-card" onPointerDown={stop}>
           <Confetti />
-          <img src="/newmark-icon.png" alt="" className="wish-icon" />
+          <img src={ICON} alt="" className="wish-icon" />
           <p>{wish}</p>
           <button
             className="btn-ghost"
@@ -381,9 +382,9 @@ export function GlobeCountdown() {
           <div className="globe-scene-inner">
             <span className="mini-tree">🎄</span>
             <div className="hq">
-              <img src="/newmark-icon.png" alt="Newmark" className="hq-icon" />
+              <img src={ICON} alt="Newmark" className="hq-icon" />
               <div className="hq-body">
-                <img src="/newmark-wordmark-white.png" alt="Newmark" className="hq-sign" />
+                <img src={WORDMARK} alt="Newmark" className="hq-sign" />
                 <div className="hq-windows">
                   {Array.from({ length: 6 }, (_, i) => <i key={i} style={{ animationDelay: `${i * 0.4}s` }} />)}
                 </div>

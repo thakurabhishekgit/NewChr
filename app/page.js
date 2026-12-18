@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Snow from '@/components/Snow';
 import { SCENES, Wordmark } from '@/components/Scenes';
 import { ding, startMusic, stopMusic } from '@/components/audio';
+import { ICON } from '@/components/logos';
 
 const AUTOPLAY_MS = 11000;
 const IDLE_RESET_MS = 90000;
@@ -131,7 +132,7 @@ export default function Home() {
       <StringLights />
 
       <header className="top-brand" onClick={(e) => e.stopPropagation()}>
-        <img src="/newmark-icon.png" alt="Newmark" className="brand-icon" />
+        <img src={ICON} alt="Newmark" className="brand-icon" />
         <Wordmark className="brand-wordmark" />
         <span className="brand-tag">IT · Christmas 2026</span>
       </header>
